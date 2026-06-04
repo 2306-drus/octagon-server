@@ -1,0 +1,13 @@
+{
+  "name": "octagon-server",
+  "version": "1.0.0",
+  "description": "My first server",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js"
+  },
+  "keywords": [],
+  "author": "Andrey",
+  "license": "ISC",
+  "type": "commonjs"
+}
