@@ -4,17 +4,21 @@
   "description": "My first server",
   "main": "index.js",
   "scripts": {
-    "start": "nodemon index.js"
+    "start": "nodemon index.js",
+    "bot": "node bot.js"
   },
   "keywords": [],
   "author": "Andrey",
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "express": "^5.2.1",
-    "mysql2": "^3.22.5"
+    "dotenv": "^16.0.0",
+    "express": "^4.18.2",
+    "fuse.js": "^7.0.0",
+    "https-proxy-agent": "^9.1.0",
+    "mysql2": "^3.22.5",
+    "node-telegram-bot-api": "^0.61.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.0.0"
   }
 }

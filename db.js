@@ -1,18 +1,26 @@
-const mysql = require('mysql2');
+const mysql = require('mysql2/promise');  // ← ДОБАВЬ /promise
 
-const connection = mysql.createConnection({
-    host: 'localhost',      
-    user: 'root',          
-    password: '',          
-    database: 'ChatBotTests' 
+const pool = mysql.createPool({
+    host: 'localhost',
+    user: 'root',
+    password: '',
+    database: 'ChatBotTests',
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 });
 
-connection.connect((err) => {
-    if (err) {
-        console.error('Ошибка подключения к базе данных:', err);
-        return;
+// Проверка подключения
+async function testConnection() {
+    try {
+        const connection = await pool.getConnection();
+        console.log('✅ База данных ChatBotTests подключена');
+        connection.release();
+    } catch (err) {
+        console.error('❌ Ошибка подключения к БД:', err);
     }
-    console.log('Подключение к базе данных ChatBotTests установлено!');
-});
+}
 
-module.exports = connection;
+testConnection();
+
+module.exports = pool;
